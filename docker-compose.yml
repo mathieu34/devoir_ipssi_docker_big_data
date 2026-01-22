@@ -23,6 +23,7 @@ services:
 
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
 
+
   spark-master:
     image: apache/spark:3.5.0
     container_name: spark-master
@@ -35,13 +36,12 @@ services:
     #environment:
       #- SPARK_CONF_DIR=/opt/spark/conf
 
-
   spark-worker:
     image: apache/spark:3.5.0
     container_name: spark-worker
-    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     depends_on:
       - spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     volumes:
       - ./notebooks:/home/jovyan/work
 
@@ -63,6 +63,30 @@ services:
     depends_on:
       - kafka
       - spark-master
+      - namenode
 
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    ports:
+      - "9870:9870"   
+      - "8020:8020"  
+    environment:
+      - CLUSTER_NAME=bigdata
+    volumes:
+      - namenode_data:/hadoop/dfs/name
 
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+    depends_on:
+      - namenode
+    environment:
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
+    volumes:
+      - datanode_data:/hadoop/dfs/data
+
+volumes:
+  namenode_data:
+  datanode_data:
 

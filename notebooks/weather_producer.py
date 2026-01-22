@@ -4,10 +4,10 @@ from kafka import KafkaProducer
 import time
 
 API_URL = "https://api.open-meteo.com/v1/forecast"
-LAT, LON = 52.52, 13.41  # Berlin
+LAT, LON = 52.52, 13.41 
 
 KAFKA_TOPIC = "weather_transformed"
-KAFKA_BROKER = "kafka:9092"   # IMPORTANT
+KAFKA_BROKER = "kafka:9092"   
 
 def fetch_weather():
     params = {
