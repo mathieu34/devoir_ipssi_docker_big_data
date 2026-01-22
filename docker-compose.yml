@@ -17,8 +17,10 @@ services:
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+
       KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
 
   spark-master:
@@ -28,6 +30,11 @@ services:
     ports:
       - "8080:8080"
       - "7077:7077"
+    volumes:
+      - ./notebooks:/home/jovyan/work
+    #environment:
+      #- SPARK_CONF_DIR=/opt/spark/conf
+
 
   spark-worker:
     image: apache/spark:3.5.0
@@ -35,6 +42,9 @@ services:
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     depends_on:
       - spark-master
+    volumes:
+      - ./notebooks:/home/jovyan/work
+
 
   jupyter:
     image: jupyter/pyspark-notebook:latest
@@ -44,7 +54,15 @@ services:
     volumes:
       - ./notebooks:/home/jovyan/work
     environment:
-      - KAFKA_BROKER=localhost:9092
+      - KAFKA_BROKER=kafka:9092
+      - JUPYTER_ENABLE_LAB=yes
+      - JUPYTER_TOKEN=
+      - JUPYTER_PASSWORD=
+    command: >
+      bash -c "pip install kafka-python && start-notebook.sh"
     depends_on:
       - kafka
       - spark-master
+
+
+
