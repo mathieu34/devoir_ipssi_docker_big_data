@@ -2,7 +2,7 @@
 
 
 
-step 4 : 
+step 4 : Stockage HDFS 
 
 
 Les commandes dans l’ordre : 
@@ -76,6 +76,7 @@ docker exec -it namenode hdfs dfs -ls /weather\_output
 puis
 
 docker exec -it namenode hdfs dfs -cat /weather\_output/part-\*.csv
+
 
 
 
