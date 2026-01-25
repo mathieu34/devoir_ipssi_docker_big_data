@@ -9,7 +9,7 @@ Les commandes dans l’ordre :
 
 
 
-Verifier si y a un topic : 
+* Verifier si y a un topic : 
 
 docker exec -it kafka kafka-topics \\
 
@@ -19,7 +19,7 @@ docker exec -it kafka kafka-topics \\
 
 
 
-Créer un topic : 
+* Créer un topic : 
 
 docker exec -it kafka kafka-topics \\
 
@@ -35,7 +35,7 @@ docker exec -it kafka kafka-topics \\
 
 
 
-Créer le dossier HDFS :
+* Créer le dossier HDFS :
 
 docker exec -it namenode hdfs dfs -mkdir -p /user/spark/weather\_output
 
@@ -45,7 +45,7 @@ docker exec -it namenode hdfs dfs -chmod -R 777 /user/spark
 
 
 
-Lancer spark : 
+* Lancer spark : 
 
 docker exec -it spark-master \\
 
@@ -63,19 +63,20 @@ docker exec -it spark-master \\
 
 
 
-Lancer le producer kafka : 
+* Lancer le producer kafka : 
 
 docker exec -it jupyter python /home/jovyan/work/weather\_producer.py
 
 
 
-verifier HDFS  : 
+* verifier HDFS  : 
 
 docker exec -it namenode hdfs dfs -ls /weather\_output
 
 puis
 
 docker exec -it namenode hdfs dfs -cat /weather\_output/part-\*.csv
+
 
 
 
