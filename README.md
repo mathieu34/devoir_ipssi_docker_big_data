@@ -2,8 +2,9 @@
 
 
 step 3 : 
+Pour effectuer des agrégations temporelles sur les données météorologiques consommées depuis Kafka.
 
-Pour exécuter un job Spark sur le cluster Spark déjà démarré : 
+Execution d'un job Spark sur le cluster Spark déjà démarré : 
 
 docker exec -it spark-master \\
 
